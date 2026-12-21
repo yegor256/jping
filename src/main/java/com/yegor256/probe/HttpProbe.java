@@ -42,6 +42,7 @@ public final class HttpProbe implements Probe {
         ProbeResult result;
         try {
             final URLConnection connection = new URI(url).toURL().openConnection();
+            connection.setUseCaches(false);
             connection.setConnectTimeout(this.timeouts.connect());
             connection.setReadTimeout(this.timeouts.read());
             connection.connect();
