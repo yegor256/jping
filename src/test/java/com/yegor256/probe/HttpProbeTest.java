@@ -45,4 +45,24 @@ final class HttpProbeTest {
             Matchers.instanceOf(HttpProbe.class)
         );
     }
+
+    @Test
+    void rejectsRawUnreachableResult() {
+        MatcherAssert.assertThat(
+            new HttpProbe().probe("relative-uri").acceptable(),
+            Matchers.is(false)
+        );
+    }
+
+    @Test
+    void explainsRawUnreachableResult() {
+        MatcherAssert.assertThat(
+            new HttpProbe().probe("relative-uri").explanation(),
+            Matchers.allOf(
+                Matchers.containsString("relative-uri"),
+                Matchers.containsString("URI is not absolute"),
+                Matchers.containsString("MANDATORY")
+            )
+        );
+    }
 }
