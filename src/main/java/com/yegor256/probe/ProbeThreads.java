@@ -6,6 +6,7 @@ package com.yegor256.probe;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
 
 /**
  * Probe threads.
@@ -40,6 +41,14 @@ public final class ProbeThreads {
         } else {
             size = this.total;
         }
-        return Executors.newFixedThreadPool(size);
+        final ThreadFactory factory = Executors.defaultThreadFactory();
+        return Executors.newFixedThreadPool(
+            size,
+            task -> {
+                final Thread thread = factory.newThread(task);
+                thread.setDaemon(true);
+                return thread;
+            }
+        );
     }
 }
