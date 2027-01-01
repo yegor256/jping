@@ -4,6 +4,7 @@
  */
 package com.yegor256.probe;
 
+import com.yegor256.RequestStrategy;
 import com.yegor256.expectation.Expectation;
 
 /**
@@ -35,7 +36,7 @@ public final class ProbeResult {
      * @param state Actual reachability
      */
     public ProbeResult(final String target, final Reachability state) {
-        this(target, state, null);
+        this(target, state, new Expectation(target, RequestStrategy.MANDATORY));
     }
 
     /**

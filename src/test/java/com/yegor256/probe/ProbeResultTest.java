@@ -40,4 +40,30 @@ final class ProbeResultTest {
             Matchers.containsString("MANDATORY")
         );
     }
+
+    @Test
+    void acceptsRawReachableResult() {
+        MatcherAssert.assertThat(
+            new ProbeResult("local", new Reachability(true, "reachable")).acceptable(),
+            Matchers.is(true)
+        );
+    }
+
+    @Test
+    void explainsRawReachableResult() {
+        MatcherAssert.assertThat(
+            new ProbeResult("local", new Reachability(true, "reachable")).explanation(),
+            Matchers.containsString("satisfied expectation")
+        );
+    }
+
+    @Test
+    void replacesDefaultExpectationWithOptionalOne() {
+        MatcherAssert.assertThat(
+            new ProbeResult("local", new Reachability(false, "offline")).matchedAgainst(
+                new Expectation("local", RequestStrategy.OPTIONAL)
+            ).acceptable(),
+            Matchers.is(true)
+        );
+    }
 }
