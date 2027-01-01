@@ -11,6 +11,7 @@ import com.yegor256.probe.Reachability;
 import com.yegor256.support.FakeProbe;
 import org.hamcrest.MatcherAssert;
 import org.hamcrest.Matchers;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.platform.commons.util.AnnotationUtils;
 import org.junit.platform.commons.util.ReflectionUtils;
@@ -74,6 +75,22 @@ final class AnnotationConfigurationTest {
         );
     }
 
+    @Test
+    void rejectsInvalidTimeoutInOfflineMode() {
+        Assertions.assertThrows(
+            IllegalArgumentException.class,
+            () -> new AnnotationConfiguration(this.annotation("negative")).checkedBy(
+                new FakeProbe().with(
+                    AnnotationConfigurationTest.URL,
+                    new ProbeResult(
+                        AnnotationConfigurationTest.URL,
+                        new Reachability(true, "reachable")
+                    )
+                )
+            )
+        );
+    }
+
     private OnlineMeans annotation(final String name) {
         return AnnotationUtils.findAnnotation(
             ReflectionUtils.getRequiredMethod(AnnotationConfigurationTest.class, name),
@@ -94,6 +111,12 @@ final class AnnotationConfigurationTest {
     @SuppressWarnings("unused")
     @OnlineMeans(url = AnnotationConfigurationTest.URL, offline = true)
     private void offline() {
+        // used in reflection
+    }
+
+    @SuppressWarnings("unused")
+    @OnlineMeans(url = AnnotationConfigurationTest.URL, connectTimeout = -1, offline = true)
+    private void negative() {
         // used in reflection
     }
 }

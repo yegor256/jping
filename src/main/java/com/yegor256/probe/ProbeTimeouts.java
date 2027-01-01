@@ -26,8 +26,19 @@ public final class ProbeTimeouts {
      *
      * @param connect Connect timeout
      * @param read Read timeout
+     * @throws IllegalArgumentException If a timeout is negative
      */
     public ProbeTimeouts(final int connect, final int read) {
+        if (connect < 0) {
+            throw new IllegalArgumentException(
+                String.format("Connect timeout cannot be negative: %d", connect)
+            );
+        }
+        if (read < 0) {
+            throw new IllegalArgumentException(
+                String.format("Read timeout cannot be negative: %d", read)
+            );
+        }
         this.connection = connect;
         this.reading = read;
     }
