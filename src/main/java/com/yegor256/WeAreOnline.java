@@ -42,9 +42,15 @@ public final class WeAreOnline implements ExecutionCondition {
     public ConditionEvaluationResult evaluateExecutionCondition(
         final ExtensionContext context
     ) {
-        return new DecisionFrom(
-            new ConfigurationFrom(context),
-            new HttpProbe()
-        ).result();
+        final ConditionEvaluationResult result;
+        if (context != null && !context.getTestMethod().isPresent()) {
+            result = ConditionEvaluationResult.enabled("Connectivity is checked per method");
+        } else {
+            result = new DecisionFrom(
+                new ConfigurationFrom(context),
+                new HttpProbe()
+            ).result();
+        }
+        return result;
     }
 }
